@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MC Shop Game - Game Bản Quyền Giá Rẻ</title>
+    <script>
+      const GOOGLE_FORM_LINK = "https://forms.gle/eFWTymCAK6iYp5K99";
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ff6b6b;
+        --secondary: #4ecdc4;
+        --accent: #ffe66d;
+        --dark-bg: #0f0f1e;
+        --card-bg: #1a1a2e;
+        --text-light: #eaeaea;
+        --text-muted: #b0b0b0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: linear-gradient(
+          135deg,
+          #ff6b6b 0%,
+          #ff8787 50%,
+          #4ecdc4 100%
+        );
+        padding: 40px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      header h1 {
+        position: relative;
+        font-size: 2.5em;
+        font-weight: 800;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        position: relative;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1em;
+        font-weight: 500;
+      }
+
+      /* ===== HERO BANNER ===== */
+      .hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 60px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-size: 2em;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.1em;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+      }
+
+      /* ===== SEARCH & FILTER ===== */
+      .search-container {
+        max-width: 800px;
+        margin: -30px auto 40px;
+        padding: 0 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .search-box {
+        display: flex;
+        gap: 10px;
+        background: var(--card-bg);
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(255, 107, 107, 0.2);
+      }
+
+      .search-box input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-light);
+        font-size: 1em;
+        outline: none;
+      }
+
+      .search-box input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .search-btn {
+        background: linear-gradient(135deg, #ff6b6b, #ff8787);
+        border: none;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      }
+
+      /* ===== CONTAINER & GRID ===== */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
+      }
+
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      /* ===== GAME CARD ===== */
+      .game-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 1px solid rgba(255, 107, 107, 0.1);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .game-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow:
+          0 20px 40px rgba(255, 107, 107, 0.3),
+          0 0 20px rgba(78, 205, 196, 0.2);
+        border-color: rgba(255, 107, 107, 0.3);
+      }
+
+      .game-card-image {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 107, 0.1),
+          rgba(78, 205, 196, 0.1)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .game-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+      }
+
+      .game-card:hover .game-card-image img {
+        transform: scale(1.1);
+      }
+
+      .badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: linear-gradient(135deg, #ff6b6b, #ff8787);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        z-index: 5;
+      }
+
+      .rating {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: var(--accent);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+      }
+
+      .game-info {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .game-title {
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-light);
+      }
+
+      .game-desc {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-bottom: 15px;
+        flex: 1;
+      }
+
+      .price-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 107, 107, 0.2);
+      }
+
+      .game-price {
+        font-size: 1.8em;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .original-price {
+        text-decoration: line-through;
+        color: var(--text-muted);
+        font-size: 0.9em;
+      }
+
+      .discount-badge {
+        background: var(--accent);
+        color: #000;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.85em;
+        font-weight: 700;
+      }
+
+      /* ===== BUTTON ===== */
+      .buy-btn {
+        width: 100%;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #ff6b6b, #ff8787);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .buy-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+      }
+
+      .buy-btn:active {
+        transform: translateY(-1px);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: linear-gradient(135deg, #0f0f1e, #1a1a2e);
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 2px solid rgba(255, 107, 107, 0.2);
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+
+      footer p {
+        color: var(--text-muted);
+        font-size: 0.9em;
+      }
+
+      /* ===== BACK TO TOP ===== */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #ff6b6b, #ff8787);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.5em;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .back-to-top:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+      }
+
+      .back-to-top.show {
+        display: flex;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 1.8em;
+        }
+
+        .hero h2 {
+          font-size: 1.5em;
+        }
+
+        .games-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 15px;
+        }
+
+        .search-box {
+          flex-direction: column;
+        }
+
+        .footer-links {
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🎮 MC Shop Game</h1>
+      <p>Uy tín • Nhanh chóng • Hỗ trợ 24/7</p>
+    </header>
+
+    <div class="hero">
+      <div class="hero-content">
+        <h2>Tìm Game Bản Quyền Giá Rẻ</h2>
+        <p>Hàng ngàn game chính hãng với giá ưu đãi đặc biệt</p>
+      </div>
+    </div>
+
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm game..." />
+        <button class="search-btn">Tìm kiếm</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="games-grid" id="gamesGrid">
+        <!-- Game cards will be inserted here -->
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#home">Trang Chủ</a>
+          <a href="#about">Về Chúng Tôi</a>
+          <a href="#contact">Liên Hệ</a>
+          <a href="#terms">Điều Khoản</a>
+        </div>
+        <p>&copy; 2026 MC Shop Game. Thiết kế hiện đại với HTML & CSS.</p>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+      // Game data
+      const games = [
+        {
+          id: 1,
+          title: "Ngọc Rồng Online",
+          desc: "MMORPG huyền thoại Việt Nam",
+          image:
+            "https://i.pinimg.com/736x/03/d6/78/03d67872107cfb23dcd8651cdd0796c1.jpg",
+          price: 50000,
+          originalPrice: 100000,
+          rating: "4.8/5",
+          badge: "Hot",
+        },
+        {
+          id: 2,
+          title: "TFT - Đấu Trường Chân Lý",
+          desc: "Auto Battler hấp dẫn",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvanCdJBPVzOhHGIl0xbbxsvDWD7McHcZSkg&s",
+          price: 100000,
+          originalPrice: 150000,
+          rating: "4.7/5",
+          badge: "Sale",
+        },
+        {
+          id: 3,
+          title: "PUBG Battlegrounds",
+          desc: "Battle Royale huyền thoại",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWfNeQ146JEH2KxWJRL2I_veXxoqDfl7CdEw&s",
+          price: 150000,
+          originalPrice: 250000,
+          rating: "4.6/5",
+          badge: "Top",
+        },
+        {
+          id: 4,
+          title: "Liên Quân Mobile",
+          desc: "MOBA di động hàng đầu",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Vfiuv6gyx_Ww4VuMJb66ne2cKzZ6PuW8Tw&s",
+          price: 80000,
+          originalPrice: 120000,
+          rating: "4.9/5",
+          badge: "Hot",
+        },
+        {
+          id: 5,
+          title: "Clash of Clans",
+          desc: "Chiến thuật xây dựng",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeWRyWC4DaVOn4ZdU7JN57FLoHgwZfWZcWCA&s",
+          price: 60000,
+          originalPrice: 100000,
+          rating: "4.7/5",
+          badge: "New",
+        },
+        {
+          id: 6,
+          title: "Minecraft Premium",
+          desc: "Sáng tạo thế giới của bạn",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz5H5nt5ATjV1yYjWij1Epf5-VoOHQVSA5zg&s",
+          price: 300000,
+          originalPrice: 400000,
+          rating: "4.9/5",
+          badge: "Pro",
+        },
+      ];
+
+      // Render games
+      function renderGames(gamesToRender = games) {
+        const gamesGrid = document.getElementById("gamesGrid");
+        gamesGrid.innerHTML = gamesToRender
+          .map(
+            (game) => `
+          <div class="game-card">
+            <div class="game-card-image">
+              <img src="${game.image}" alt="${game.title}" />
+              <div class="badge">${game.badge}</div>
+              <div class="rating">⭐ ${game.rating}</div>
+            </div>
+            <div class="game-info">
+              <h3 class="game-title">${game.title}</h3>
+              <p class="game-desc">${game.desc}</p>
+              <div class="price-section">
+                <div>
+                  <div class="game-price">${(game.price / 1000).toFixed(0)}k</div>
+                  <div class="original-price">${(game.originalPrice / 1000).toFixed(0)}k</div>
+                </div>
+                <div class="discount-badge">-${Math.round(((game.originalPrice - game.price) / game.originalPrice) * 100)}%</div>
+              </div>
+              <button class="buy-btn" onclick="window.open(GOOGLE_FORM_LINK, '_blank')">Đặt Mua Ngay</button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // Search functionality
+      document.getElementById("searchInput").addEventListener("keyup", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filtered = games.filter(
+          (game) =>
+            game.title.toLowerCase().includes(searchTerm) ||
+            game.desc.toLowerCase().includes(searchTerm),
+        );
+        renderGames(filtered);
+      });
+
+      // Back to top button
+      const backToTopBtn = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 300) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      // Initial render
+      renderGames();
+    </script>
+  </body>
+</html>
